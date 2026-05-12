@@ -20,3 +20,4 @@ D:\MyApp\MyApp.Contract\obj\Debug\net8.0\MyApp.Contract.dll
 D:\MyApp\MyApp.Contract\obj\Debug\net8.0\refint\MyApp.Contract.dll
 D:\MyApp\MyApp.Contract\obj\Debug\net8.0\MyApp.Contract.pdb
 D:\MyApp\MyApp.Contract\obj\Debug\net8.0\ref\MyApp.Contract.dll
+D:\MyApp\MyApp.Contract\obj\Debug\net8.0\MyApp.Contract.sourcelink.json

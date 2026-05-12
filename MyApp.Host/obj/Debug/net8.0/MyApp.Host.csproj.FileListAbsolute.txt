@@ -283,3 +283,4 @@ D:\MyApp\MyApp.Host\obj\Debug\net8.0\refint\MyApp.Host.dll
 D:\MyApp\MyApp.Host\obj\Debug\net8.0\MyApp.Host.pdb
 D:\MyApp\MyApp.Host\obj\Debug\net8.0\MyApp.Host.genruntimeconfig.cache
 D:\MyApp\MyApp.Host\obj\Debug\net8.0\ref\MyApp.Host.dll
+D:\MyApp\MyApp.Host\obj\Debug\net8.0\MyApp.Host.sourcelink.json
