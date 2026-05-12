@@ -1,0 +1,302 @@
+@page "/data-biodata"
+
+@using System.Net.Http.Json
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+
+@inject AuthenticationStateProvider AuthStateProvider
+
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<PageTitle>Data Biodata</PageTitle>
+
+<h3 class="mb-4 fw-bold text-primary">
+    Data Biodata
+</h3>
+
+<div class="card border-0 shadow-lg rounded-4">
+
+    <div class="card-body p-4">
+
+        @if (role == "Admin")
+        {
+            <!-- SEARCH -->
+            <div class="row mb-4">
+
+                <div class="col-md-4 mb-2">
+                    <input class="form-control form-control-lg"
+                        placeholder="Cari Nama..."
+                        @bind="searchName"
+                        @bind:event="oninput" />
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <input class="form-control form-control-lg"
+                        placeholder="Cari Posisi Dilamar..."
+                        @bind="searchPosition"
+                        @bind:event="oninput" />
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <input class="form-control form-control-lg"
+                        placeholder="Cari Pendidikan Terakhir..."
+                        @bind="searchEducation"
+                        @bind:event="oninput" />
+                </div>
+
+            </div>
+        }
+
+        <div class="table-responsive">
+
+            <table class="table align-middle custom-table">
+
+                <thead>
+
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Lengkap</th>
+                        <th>Tempat Lahir</th>
+                        <th>Tanggal Lahir</th>
+                        <th>Posisi Dilamar</th>
+                        <th>Pendidikan</th>
+                        <th width="250">Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (FilteredDatas.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7"
+                                class="text-center py-5 text-muted">
+                                Tidak ada data
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in FilteredDatas)
+                        {
+                            <tr>
+
+                                <td class="fw-semibold">
+                                    @(FilteredDatas.IndexOf(item) + 1)
+                                </td>
+
+                                <td>
+                                    <div class="fw-bold text-dark">
+                                        @item.FullName
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @item.PlaceOfBirth
+                                </td>
+
+                                <td>
+                                    @item.DateOfBirth.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary">
+                                        @item.PositionApplied
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        @item.LastEducation
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-info text-white me-2 shadow-sm"
+                                            @onclick="() => Detail(item.Id)">
+                                        Detail
+                                    </button>
+
+                                    <button class="btn btn-sm btn-warning text-dark me-2 shadow-sm"
+                                            @onclick="() => Edit(item.Id)">
+                                        Update
+                                    </button>
+
+                                    <button class="btn btn-sm btn-danger shadow-sm"
+                                            @onclick="() => Delete(item.Id)">
+                                        Delete
+                                    </button>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .custom-table {
+        border-collapse: separate;
+        border-spacing: 0 12px;
+    }
+
+    .custom-table thead tr {
+        background: linear-gradient(
+            90deg,
+            #2563eb,
+            #1e40af
+        );
+        color: white;
+    }
+
+    .custom-table thead th {
+        border: none;
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    .custom-table tbody tr {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+    }
+
+    .custom-table tbody td {
+        padding: 16px;
+        border-top: none;
+        border-bottom: none;
+        vertical-align: middle;
+    }
+
+    .custom-table tbody tr td:first-child {
+        border-radius: 12px 0 0 12px;
+    }
+
+    .custom-table tbody tr td:last-child {
+        border-radius: 0 12px 12px 0;
+    }
+
+</style>
+
+@code {
+
+    private List<BiodataTableVM> datas = new();
+
+    private string searchName = string.Empty;
+
+    private string searchPosition = string.Empty;
+
+    private string searchEducation = string.Empty;
+    private string role = "";
+
+    private List<BiodataTableVM> FilteredDatas =>
+        datas.Where(x =>
+
+            (string.IsNullOrWhiteSpace(searchName)
+                || x.FullName.Contains(
+                    searchName,
+                    StringComparison.OrdinalIgnoreCase))
+
+            &&
+
+            (string.IsNullOrWhiteSpace(searchPosition)
+                || x.PositionApplied.Contains(
+                    searchPosition,
+                    StringComparison.OrdinalIgnoreCase))
+
+            &&
+
+            (string.IsNullOrWhiteSpace(searchEducation)
+                || x.LastEducation.Contains(
+                    searchEducation,
+                    StringComparison.OrdinalIgnoreCase))
+
+        ).ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState =
+            await AuthStateProvider.GetAuthenticationStateAsync();
+
+        var user = authState.User;
+
+        role =
+            user.FindFirst(ClaimTypes.Role)?.Value ?? "";
+
+        var result =
+            await Http.GetFromJsonAsync<List<BiodataTableVM>>(
+                "http://localhost:5009/biodata"
+            );
+
+        if (result != null)
+        {
+            datas = result;
+        }
+}
+
+    void Detail(int id)
+    {
+        Nav.NavigateTo($"/biodata-detail/{id}");
+    }
+
+    void Edit(int id)
+    {
+        Nav.NavigateTo($"/biodata-edit/{id}");
+    }
+
+    async Task Delete(int id)
+    {
+        var result =
+            await Http.DeleteAsync(
+                $"http://localhost:5009/biodata/{id}"
+            );
+
+        if (result.IsSuccessStatusCode)
+        {
+            var item =
+                datas.FirstOrDefault(x => x.Id == id);
+
+            if (item != null)
+            {
+                datas.Remove(item);
+            }
+        }
+    }
+
+    public class BiodataTableVM
+    {
+        public int Id { get; set; }
+
+        public string FullName { get; set; }
+            = string.Empty;
+
+        public string PlaceOfBirth { get; set; }
+            = string.Empty;
+
+        public DateTime DateOfBirth { get; set; }
+
+        public string PositionApplied { get; set; }
+            = string.Empty;
+
+        public string LastEducation { get; set; }
+            = string.Empty;
+    }
+}

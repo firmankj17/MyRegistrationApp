@@ -1,0 +1,71 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = MyApp.Client
+build_property.RootNamespace = MyApp.Client
+build_property.ProjectDir = D:\MyApp\MyApp.Client\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\MyApp\MyApp.Client
+build_property._RazorSourceGeneratorDebug = 
+
+[D:/MyApp/MyApp.Client/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Layout/EmptyLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEVtcHR5TGF5b3V0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Auth/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxMb2dpbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Auth/SignUp.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxTaWduVXAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Biodata/Biodata.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmlvZGF0YVxCaW9kYXRhLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Biodata/DataBiodata.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmlvZGF0YVxEYXRhQmlvZGF0YS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Biodata/Detail.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmlvZGF0YVxEZXRhaWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Biodata/Update.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQmlvZGF0YVxVcGRhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/MyApp/MyApp.Client/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-eykz2ima9t
+
+[D:/MyApp/MyApp.Client/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-pvt3eun02h

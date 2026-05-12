@@ -1,0 +1,529 @@
+@page "/biodata-detail/{Id:int}"
+
+@using System.Net.Http.Json
+@using MyApp.Contract.Features.Biodata
+
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<PageTitle>Detail Biodata</PageTitle>
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold text-primary mb-1">
+                Detail Biodata
+            </h2>
+
+            <p class="text-muted mb-0">
+                Informasi lengkap data pelamar
+            </p>
+
+        </div>
+
+        <button class="btn btn-outline-secondary rounded-pill px-4"
+                @onclick="Back">
+            ← Kembali
+        </button>
+
+    </div>
+
+    @if (model == null)
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body text-center p-5">
+
+                <div class="spinner-border text-primary mb-3"></div>
+
+                <h5 class="fw-semibold">
+                    Loading Data...
+                </h5>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+            <div class="bg-primary text-white p-4">
+
+                <h4 class="mb-1 fw-bold">
+                    Biodata Pelamar
+                </h4>
+
+                <small>
+                    Detail lengkap informasi kandidat
+                </small>
+
+            </div>
+
+            <div class="card-body p-4 p-lg-5 bg-light">
+
+                <!-- DATA PRIBADI -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white border-0 pt-4">
+
+                        <h5 class="fw-bold text-primary">
+                            Data Pribadi
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    Posisi Dilamar
+                                </label>
+
+                                <div class="fw-semibold fs-5">
+                                    @model.PositionApplied
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    Nama Lengkap
+                                </label>
+
+                                <div class="fw-semibold fs-5">
+                                    @model.FullName
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    No KTP
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.KtpNumber
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    Tempat Lahir
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.PlaceOfBirth
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    Tanggal Lahir
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.DateOfBirth
+                                        .ToString("dd MMM yyyy")
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    Jenis Kelamin
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.Gender
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-4">
+
+                                <label class="text-muted small">
+                                    Agama
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.Religion
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+
+                                <label class="text-muted small">
+                                    Golongan Darah
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.BloodType
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+
+                                <label class="text-muted small">
+                                    Status
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.MaritalStatus
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="text-muted small">
+                                Alamat KTP
+                            </label>
+
+                            <div class="fw-semibold">
+                                @model.KtpAddress
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="text-muted small">
+                                Alamat Tinggal
+                            </label>
+
+                            <div class="fw-semibold">
+                                @model.CurrentAddress
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    Email
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.Email
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="text-muted small">
+                                    No Telepon
+                                </label>
+
+                                <div class="fw-semibold">
+                                    @model.PhoneNumber
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-muted small">
+                                Emergency Contact
+                            </label>
+
+                            <div class="fw-semibold">
+                                @model.EmergencyContact
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PENDIDIKAN -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white border-0 py-3">
+
+                        <h5 class="fw-bold text-primary mb-0">
+                            Pendidikan
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (model.Educations.Count == 0)
+                        {
+                            <div class="text-muted text-center py-3">
+                                Tidak ada data pendidikan
+                            </div>
+                        }
+
+                        @foreach (var item in model.Educations)
+                        {
+                            <div class="border rounded-4 p-4 mb-3 bg-light-subtle">
+
+                                <div class="row">
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Nama Sekolah
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.SchoolName
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Jurusan
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.Major
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Tahun Lulus
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.GraduationYear
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+                <!-- PELATIHAN -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white border-0 py-3">
+
+                        <h5 class="fw-bold text-primary mb-0">
+                            Pelatihan
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (model.Trainings.Count == 0)
+                        {
+                            <div class="text-muted text-center py-3">
+                                Tidak ada data pelatihan
+                            </div>
+                        }
+
+                        @foreach (var item in model.Trainings)
+                        {
+                            <div class="border rounded-4 p-4 mb-3 bg-light-subtle">
+
+                                <div class="row">
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Nama Pelatihan
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.TrainingName
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Penyelenggara
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.Organizer
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Tahun
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.Year
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+                <!-- PENGALAMAN KERJA -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white border-0 py-3">
+
+                        <h5 class="fw-bold text-primary mb-0">
+                            Pengalaman Kerja
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (model.WorkExperiences.Count == 0)
+                        {
+                            <div class="text-muted text-center py-3">
+                                Tidak ada pengalaman kerja
+                            </div>
+                        }
+
+                        @foreach (var item in model.WorkExperiences)
+                        {
+                            <div class="border rounded-4 p-4 mb-3 bg-light-subtle">
+
+                                <div class="row">
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Nama Perusahaan
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.CompanyName
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Posisi
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.Position
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <label class="text-muted small">
+                                            Periode
+                                        </label>
+
+                                        <div class="fw-semibold">
+                                            @item.StartYear - @item.EndYear
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+
+                    <button class="btn btn-secondary rounded-pill px-5 py-2"
+                            @onclick="Back">
+                        Kembali
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private BiodataRequest? model;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response =
+            await Http.GetAsync(
+                $"http://localhost:5009/biodata/{Id}"
+            );
+
+        if (response.IsSuccessStatusCode)
+        {
+            model =
+                await response.Content
+                    .ReadFromJsonAsync<BiodataRequest>();
+        }
+    }
+
+    void Back()
+    {
+        Nav.NavigateTo("/data-biodata");
+    }
+}

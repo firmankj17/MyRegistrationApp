@@ -1,0 +1,581 @@
+﻿@page "/biodata"
+
+@inject AuthenticationService AuthService
+@inject NavigationManager Nav
+@using MyApp.Contract.Features.Biodata
+@inject HttpClient Http
+
+<PageTitle>Biodata</PageTitle>
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">
+            Entry Biodata
+        </h2>
+
+        <p class="text-muted">
+            Silahkan lengkapi data diri dengan benar
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4">
+
+        <div class="card-body p-4 p-md-5">
+
+            @if (!string.IsNullOrEmpty(message))
+            {
+                <div class="alert alert-danger rounded-3">
+                    @message
+                </div>
+            }
+
+            <!-- DATA PRIBADI -->
+            <div class="section-title">
+                <i class="bi bi-person-circle me-2"></i>
+                Data Pribadi
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-semibold">
+                        Posisi Dilamar
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Masukkan posisi dilamar"
+                           @bind="model.PositionApplied" />
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-semibold">
+                        Nama Lengkap
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Masukkan nama lengkap"
+                           @bind="model.FullName" />
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-semibold">
+                        No KTP
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Masukkan nomor KTP"
+                           @bind="model.KtpNumber" />
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-semibold">
+                        Tempat Lahir
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Masukkan tempat lahir"
+                           @bind="model.PlaceOfBirth" />
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-4">
+                    <label class="form-label fw-semibold">
+                        Tanggal Lahir
+                    </label>
+
+                    <InputDate class="form-control custom-input"
+                               @bind-Value="model.DateOfBirth" />
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label class="form-label fw-semibold">
+                        Jenis Kelamin
+                    </label>
+
+                    <select class="form-select custom-input"
+                            @bind="model.Gender">
+
+                        <option value="">
+                            Pilih Gender
+                        </option>
+
+                        <option value="Laki-Laki">
+                            Laki-Laki
+                        </option>
+
+                        <option value="Perempuan">
+                            Perempuan
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label class="form-label fw-semibold">
+                        Agama
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Masukkan agama"
+                           @bind="model.Religion" />
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-4">
+                    <label class="form-label fw-semibold">
+                        Golongan Darah
+                    </label>
+
+                    <select class="form-select custom-input"
+                            @bind="model.BloodType">
+
+                        <option value="">
+                            Pilih Golongan Darah
+                        </option>
+
+                        <option>A</option>
+                        <option>B</option>
+                        <option>AB</option>
+                        <option>O</option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label class="form-label fw-semibold">
+                        Status
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Status pernikahan"
+                           @bind="model.MaritalStatus" />
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label class="form-label fw-semibold">
+                        Kontak Darurat
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Orang terdekat"
+                           @bind="model.EmergencyContact" />
+                </div>
+
+            </div>
+
+            <!-- ALAMAT -->
+            <div class="section-title mt-4">
+                <i class="bi bi-geo-alt-fill me-2"></i>
+                Informasi Alamat
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">
+                    Alamat KTP
+                </label>
+
+                <textarea class="form-control custom-input"
+                          rows="3"
+                          placeholder="Masukkan alamat sesuai KTP"
+                          @bind="model.KtpAddress"></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">
+                    Alamat Tinggal
+                </label>
+
+                <textarea class="form-control custom-input"
+                          rows="3"
+                          placeholder="Masukkan alamat tinggal"
+                          @bind="model.CurrentAddress"></textarea>
+            </div>
+
+            <!-- KONTAK -->
+            <div class="section-title mt-4">
+                <i class="bi bi-envelope-fill me-2"></i>
+                Informasi Kontak
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-semibold">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           class="form-control custom-input"
+                           placeholder="Masukkan email"
+                           @bind="model.Email" />
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-semibold">
+                        No Telepon
+                    </label>
+
+                    <input class="form-control custom-input"
+                           placeholder="Masukkan nomor telepon"
+                           @bind="model.PhoneNumber" />
+                </div>
+
+            </div>
+
+            <!-- PENDIDIKAN -->
+            <div class="section-header mt-5">
+
+                <h4 class="fw-bold text-dark mb-0">
+                    Pendidikan
+                </h4>
+
+                <button type="button"
+                        class="btn btn-primary rounded-pill px-4"
+                        @onclick="AddEducation">
+
+                    + Tambah
+
+                </button>
+
+            </div>
+
+            @foreach (var item in model.Educations)
+            {
+                <div class="card border-0 shadow-sm rounded-4 mt-3">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-end mb-3">
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm rounded-pill px-3"
+                                    @onclick="() => RemoveEducation(item)">
+
+                                Hapus
+
+                            </button>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Nama Sekolah
+                            </label>
+
+                            <input class="form-control custom-input"
+                                   @bind="item.SchoolName" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Jurusan
+                            </label>
+
+                            <input class="form-control custom-input"
+                                   @bind="item.Major" />
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold">
+                                Tahun Lulus
+                            </label>
+
+                            <input type="number"
+                                   class="form-control custom-input"
+                                   @bind="item.GraduationYear" />
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <!-- PELATIHAN -->
+            <div class="section-header mt-5">
+
+                <h4 class="fw-bold text-dark mb-0">
+                    Pelatihan
+                </h4>
+
+                <button type="button"
+                        class="btn btn-primary rounded-pill px-4"
+                        @onclick="AddTraining">
+
+                    + Tambah
+
+                </button>
+
+            </div>
+
+            @foreach (var item in model.Trainings)
+            {
+                <div class="card border-0 shadow-sm rounded-4 mt-3">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-end mb-3">
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm rounded-pill px-3"
+                                    @onclick="() => RemoveTraining(item)">
+
+                                Hapus
+
+                            </button>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Nama Pelatihan
+                            </label>
+
+                            <input class="form-control custom-input"
+                                   @bind="item.TrainingName" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Penyelenggara
+                            </label>
+
+                            <input class="form-control custom-input"
+                                   @bind="item.Organizer" />
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold">
+                                Tahun
+                            </label>
+
+                            <input type="number"
+                                   class="form-control custom-input"
+                                   @bind="item.Year" />
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <!-- PENGALAMAN -->
+            <div class="section-header mt-5">
+
+                <h4 class="fw-bold text-dark mb-0">
+                    Pengalaman Kerja
+                </h4>
+
+                <button type="button"
+                        class="btn btn-primary rounded-pill px-4"
+                        @onclick="AddWork">
+
+                    + Tambah
+
+                </button>
+
+            </div>
+
+            @foreach (var item in model.WorkExperiences)
+            {
+                <div class="card border-0 shadow-sm rounded-4 mt-3">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-end mb-3">
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm rounded-pill px-3"
+                                    @onclick="() => RemoveWork(item)">
+
+                                Hapus
+
+                            </button>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Nama Perusahaan
+                            </label>
+
+                            <input class="form-control custom-input"
+                                   @bind="item.CompanyName" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Posisi
+                            </label>
+
+                            <input class="form-control custom-input"
+                                   @bind="item.Position" />
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                    Tahun Mulai
+                                </label>
+
+                                <input type="number"
+                                       class="form-control custom-input"
+                                       @bind="item.StartYear" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Tahun Selesai
+                                </label>
+
+                                <input type="number"
+                                       class="form-control custom-input"
+                                       @bind="item.EndYear" />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <div class="text-end mt-5">
+
+                <button class="btn btn-success btn-lg px-5 rounded-pill shadow"
+                        @onclick="Submit">
+
+                    Simpan Biodata
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    body {
+        background-color: #f5f7fb;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2563eb;
+        margin-bottom: 20px;
+        border-left: 5px solid #2563eb;
+        padding-left: 12px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .custom-input {
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 1px solid #dbe2ea;
+        transition: all 0.2s ease;
+    }
+
+    .custom-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+    }
+
+    .card {
+        overflow: hidden;
+    }
+
+</style>
+
+@code {
+
+    private BiodataRequest model = new();
+
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthService.LoadToken();
+
+        var isLogin = await AuthService.IsLoggedIn();
+
+        if (!isLogin)
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+    }
+
+    void AddEducation()
+    {
+        model.Educations.Add(new EducationRequest());
+    }
+
+    void RemoveEducation(EducationRequest item)
+    {
+        model.Educations.Remove(item);
+    }
+
+    void AddTraining()
+    {
+        model.Trainings.Add(new TrainingRequest());
+    }
+
+    void RemoveTraining(TrainingRequest item)
+    {
+        model.Trainings.Remove(item);
+    }
+
+    void AddWork()
+    {
+        model.WorkExperiences.Add(new WorkExperienceRequest());
+    }
+
+    void RemoveWork(WorkExperienceRequest item)
+    {
+        model.WorkExperiences.Remove(item);
+    }
+
+    async Task Submit()
+    {
+        message = null;
+
+        var result =
+            await Http.PostAsJsonAsync(
+                "/biodata",
+                model
+            );
+
+        var response =
+            await result.Content
+                .ReadFromJsonAsync<BiodataResponse>();
+
+        message = response?.Message;
+
+        if (response?.Success == true)
+        {
+            model = new BiodataRequest();
+        }
+    }
+}

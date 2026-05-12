@@ -1,0 +1,43 @@
+﻿@using Blazored.LocalStorage
+@inject NavigationManager Nav
+@inject ILocalStorageService LocalStorage
+
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RedirectToLogin />
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+
+    <NotFound>
+        <PageTitle>Not Found</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p>Sorry, nothing here...</p>
+        </LayoutView>
+    </NotFound>
+</Router>
+
+@code {
+    public partial class RedirectToLogin : ComponentBase
+    {
+        [Inject] NavigationManager Nav { get; set; } = default!;
+        [Inject] ILocalStorageService LocalStorage { get; set; } = default!;
+
+        protected override async Task OnInitializedAsync()
+        {
+            var uri = Nav.Uri.ToLower();
+
+            // Halaman yang tidak boleh di-redirect
+            if (uri.EndsWith("/login") || uri.EndsWith("/signup"))
+                return;
+
+            // Cek token
+            bool hasToken = await LocalStorage.ContainKeyAsync("token");
+
+            if (!hasToken)
+            {
+                Nav.NavigateTo("/login", true);
+            }
+        }
+    }
+}

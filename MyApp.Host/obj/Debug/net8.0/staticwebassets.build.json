@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "el748OqawgwX+1cfZdYDiK7JgR4aETssiFqCaR/bkps=",
+  "Source": "MyApp.Host",
+  "BasePath": "_content/MyApp.Host",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
